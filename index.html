@@ -48,7 +48,7 @@
       background-color: #3373cc;
       transform: translateY(-2px);
     }
-    /* メインコンテンツ枠 */
+    /* メインコンテンツ枠（3つ並べやすいように少し広めに設定） */
     main {
       max-width: 1140px;
       margin: 30px auto;
@@ -88,7 +88,7 @@
     .embed-wrapper {
       position: relative;
       width: 100%;
-      padding-top: 83%;
+      padding-top: 83%; /* Scratch埋め込みプレイヤーの標準比率 */
       margin-bottom: 12px;
       border-radius: 8px;
       overflow: hidden;
@@ -106,20 +106,11 @@
       font-size: 1.15rem;
       margin-bottom: 8px;
       color: #333;
-      word-break: break-word;
     }
     .project-card p {
       font-size: 0.9rem;
       color: #666;
       margin-bottom: 15px;
-      white-space: pre-line; /* Scratchの改行をそのまま表示 */
-      text-align: left;
-      background: #fff;
-      padding: 10px;
-      border-radius: 6px;
-      border: 1px solid #eef2f6;
-      max-height: 120px;
-      overflow-y: auto;
     }
     .project-link {
       display: inline-block;
@@ -144,7 +135,7 @@
   <header>
     <h1>aka01120911 のホームページ</h1>
     <p>Scratchでゲームやアニメーションを作っています！</p>
-    <a href="https://mit.edu" target="_blank" rel="noopener noreferrer" class="scratch-btn">
+    <a href="https://scratch.mit.edu/users/aka01120911" target="_blank" rel="noopener noreferrer" class="scratch-btn">
       Scratchのプロフィールを見る
     </a>
   </header>
@@ -163,39 +154,39 @@
       <div class="projects-grid">
         
         <!-- 作品1 -->
-        <div class="project-card" data-project-id="1366926031">
+        <div class="project-card">
           <div>
             <div class="embed-wrapper">
               <iframe src="https://mit.edu" allowtransparency="true" frameborder="0" scrolling="no" allowfullscreen></iframe>
             </div>
-            <h3 class="project-title">読み込み中...</h3>
-            <p class="project-desc">説明文を取得しています...</p>
+            <h3>オンライン広場</h3>
+            <p>矢印キーで操作します(ここでは他の人と遊べません...)</p>
           </div>
-          <a href="https://mit.edu" target="_blank" rel="noopener noreferrer" class="project-link">Scratchのページで開く →</a>
+          <a href="https://scratch.mit.edu/projects/1366926031/" target="_blank" rel="noopener noreferrer" class="project-link">Scratchのページで開く →</a>
         </div>
 
         <!-- 作品2 -->
-        <div class="project-card" data-project-id="1363722748">
+        <div class="project-card">
           <div>
             <div class="embed-wrapper">
               <iframe src="https://mit.edu" allowtransparency="true" frameborder="0" scrolling="no" allowfullscreen></iframe>
             </div>
-            <h3 class="project-title">読み込み中...</h3>
-            <p class="project-desc">説明文を取得しています...</p>
+            <h3>文字プラットフォーマー</h3>
+            <p>文字を歩いてクリアできるよ</p>
           </div>
-          <a href="https://mit.edu" target="_blank" rel="noopener noreferrer" class="project-link">Scratchのページで開く →</a>
+          <a href="https://scratch.mit.edu/projects/1363722748/" target="_blank" rel="noopener noreferrer" class="project-link">Scratchのページで開く →</a>
         </div>
 
         <!-- 作品3 -->
-        <div class="project-card" data-project-id="1367168790">
+        <div class="project-card">
           <div>
             <div class="embed-wrapper">
               <iframe src="https://mit.edu" allowtransparency="true" frameborder="0" scrolling="no" allowfullscreen></iframe>
             </div>
-            <h3 class="project-title">読み込み中...</h3>
-            <p class="project-desc">説明文を取得しています...</p>
+            <h3>2027カウントダウン</h3>
+            <p>2027年カウントダウンです。(チャットはできません)</p>
           </div>
-          <a href="https://mit.edu" target="_blank" rel="noopener noreferrer" class="project-link">Scratchのページで開く →</a>
+          <a href="https://scratch.mit.edu/projects/1367168790/" target="_blank" rel="noopener noreferrer" class="project-link">Scratchのページで開く →</a>
         </div>
 
       </div>
@@ -205,32 +196,6 @@
   <footer>
     <p>&copy; 2026 aka01120911</p>
   </footer>
-
-  <!-- Scratch公式APIからタイトルと説明文を自動取得するスクリプト -->
-  <script>
-    document.querySelectorAll('.project-card').forEach(async (card, index) => {
-      const projectId = card.dataset.projectId;
-      const titleEl = card.querySelector('.project-title');
-      const descEl = card.querySelector('.project-desc');
-
-      try {
-        const response = await fetch(`https://mit.edu{projectId}`);
-        if (!response.ok) throw new Error('取得失敗');
-        const data = await response.json();
-
-        // タイトルを反映
-        titleEl.textContent = data.title || `作品 ${index + 1}`;
-        
-        // 「使い方(instructions)」を優先し、空なら「メモとクレジット(description)」を表示
-        const text = data.instructions || data.description;
-        descEl.textContent = text ? text : 'Scratchのページで詳細をチェックしてね！';
-      } catch (error) {
-        // 未共有またはブロック環境の場合は予備のテキストを表示
-        titleEl.textContent = `作品 ${index + 1} (ID: ${projectId})`;
-        descEl.textContent = '緑の旗を押して遊んでみてください！（※非公開作品の場合はScratch上で共有すると自動表示されます）';
-      }
-    });
-  </script>
 
 </body>
 </html>
